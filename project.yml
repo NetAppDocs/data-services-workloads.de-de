@@ -215,6 +215,16 @@ sidebar:
           url: "/fsx-eda/task-activate-overview-dashboard.html"
         - title: Nutzen Sie das Übersichts-Dashboard
           url: "/fsx-eda/task-use-overview-dashboard.html"
+      - title: FSx für ONTAP-Latenzanalyse
+        entries:
+        - title: Erfahren Sie mehr über Latenzüberwachung
+          url: "/fsx-eda/learn-latency-monitoring.html"
+        - title: Latenzüberwachung konfigurieren
+          url: "/fsx-eda/task-configure-latency-monitoring.html"
+        - title: Latenzprobleme analysieren
+          url: "/fsx-eda/task-analyze-latency-issues.html"
+        - title: Latenztrends analysieren
+          url: "/fsx-eda/task-analyze-latency-trends.html"
       - title: Projektnutzungsanalyse
         entries:
         - title: Erfahren Sie mehr über das Projects-Dashboard
