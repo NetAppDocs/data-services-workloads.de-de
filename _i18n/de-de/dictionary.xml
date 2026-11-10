@@ -7105,4 +7105,11 @@
   <block id="38e979158d55ae25a36aba4d97b0a8b4" category="list-text">Planen Sie zukünftigen Kapazitätsbedarf basierend auf Wachstumstrends</block>
   <block id="2814ccd9bf1ef1faffa5931e29ee7f74" category="list-text">Fehlerbehebung bei fehlgeschlagenen Automatisierungsversuchen</block>
   <block id="f2abe5914eba19478c3b813d9def8548" category="sidebar">FSx für ONTAP-Latenzanalyse</block>
+  <block id="e9f11fc9d91bec322284ec741f87191d" category="section-title">Erweiterungen für Workload Factory for VMware</block>
+  <block id="2296d077680e104e6519a9745c173ece" category="paragraph">Diese Erweiterungen umfassen den EVS TCO calculator für VMware Migrationen.</block>
+  <block id="37460924712e1c37dc5ad9be085001ad" category="section-title">Unterstützung für i7i.metal-24xl- und i7i.metal-48xl-Instanzen im EVS TCO Rechner</block>
+  <block id="b6c3bb340d0b13e009a53c6c8a2b9219" category="paragraph">Der EVS TCO Rechner unterstützt jetzt AWS i7i.metal-24xl und i7i.metal-48xl EC2 Instanzen als Cluster Hosts. Im Vergleich zu i4i.metal Konfigurationen senken i7i.metal-24xl Instanzen die EVS Startkosten um etwa 33 % für Rechenleistung und 25 % für vSAN Storage.</block>
+  <block id="e50148793a31ae443693925cfda40d91" category="paragraph">Der Rechner vergleicht alle Instanztypen und wählt automatisch die kostengünstigste Option aus. Ein neuer Vergleichsbereich zeigt EVS Hostkonfigurationen nebeneinander an und erleichtert so die Auswahl der optimalen Lösung für Ihre Bedürfnisse.</block>
+  <block id="0665cdd8950328e06e0db9b1e16938d3" category="inline-link-macro">Geschätzte Einsparungen für EVS berechnen</block>
+  <block id="536315c4cd9e40b477f48fcc8b1863a7" category="paragraph"><block ref="536315c4cd9e40b477f48fcc8b1863a7" category="inline-link-macro-rx"></block></block>
 </blocks>
