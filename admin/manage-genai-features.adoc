@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: admin/manage-genai-features.html 
-keywords: gen ai, generative ai, bedrock, ask me, custom dashboards, rules builder, cloudshell ai, ems analyzer, db log analyzer, latency analyzer, byom, bring your own model, administration 
+keywords: gen ai, generative ai, bedrock, ask me, custom dashboards, custom rules, cloudshell ai, ems analyzer, db log analyzer, latency analyzer, byom, bring your own model, administration 
 summary: Der Zugriff auf Bedrock-basierte KI-Funktionen in Workload Factory lässt sich steuern. Sie können die KI-Funktionen deaktivieren oder von NetApp verwaltetes bzw. kundenseitig verwaltetes Bedrock verwenden. 
 ---
 = KI-Funktionen in NetApp Workload Factory verwalten
@@ -21,7 +21,7 @@ Zugriff auf KI-Funktionen in Workload Factory steuern. Sie können KI-Funktionen
 [[about-ai-features]]
 == Über KI-Funktionen
 
-Workload Factory umfasst mehrere KI-gestützte Funktionen, die Ihre Benutzererfahrung verbessern, wie z. B. Ask Me, KI-Agenten, benutzerdefinierte Dashboards, Rule Errichter und Analysetools für EMS, Datenbankprotokolle und Latenz.
+Workload Factory umfasst mehrere KI-gestützte Funktionen, die Ihre Erfahrung verbessern, darunter „Ask Me“, KI-Agenten, benutzerdefinierte Dashboards, benutzerdefinierte Regeln und Analysefunktionen für EMS, Datenbankprotokolle und Latenz.
 
 Als Administrator von Workload Factory kann auf der Seite „KI-Einstellungen“ gesteuert werden, wie diese Funktionen KI nutzen.
 
@@ -44,11 +44,11 @@ NetApp Managed Bedrock (Empfohlen):: Ein von NetApp verwalteter AWS Bedrock Serv
 Vom Kunden verwaltetes Bedrock:: Ihre eigene AWS Bedrock Konfiguration wird verwendet.
 +
 --
-* Für optimale Ergebnisse empfiehlt NetApp die Verwendung von Anthropic Claude Sonnet 4.5 oder 4.6 mit Ihrer Amazon Bedrock Konfiguration.
+* Für optimale Ergebnisse empfiehlt NetApp die Verwendung des neuesten Modells Anthropic Claude Sonnet mit Ihrer Amazon Bedrock Konfiguration.
 
 
 --
-GenAI Funktionen deaktiviert:: Alle KI-Funktionen werden deaktiviert. Benutzer können „Ask Me“, den KI-Agenten, Analysetools, benutzerdefinierte Dashboards, den Regel-Errichter oder andere KI-gestützte Tools nicht mehr verwenden.
+GenAI Funktionen deaktiviert:: Deaktiviert alle KI-Funktionen. Benutzer können weder „Ask Me“, den KI-Agenten, Analyzer, benutzerdefinierte Dashboards, benutzerdefinierte Regeln noch andere KI-gestützte Tools verwenden.
 
 
 

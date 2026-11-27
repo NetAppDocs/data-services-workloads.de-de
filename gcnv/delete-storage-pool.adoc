@@ -1,0 +1,43 @@
+---
+sidebar: sidebar 
+permalink: gcnv/delete-storage-pool.html 
+keywords: delete storage pool, remove storage pool, storage pool 
+summary: Löschen eines Google Cloud NetApp Volumes Storage-Pools, der keine Volumes in NetApp Workload Factory enthält. 
+---
+= Löschen eines Google Cloud NetApp Volumes Storage-Pools in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Löschen eines Storage Pool, der keine Volumes mehr enthält, ohne Verwendung der Google Cloud Managementplattform.
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+Es sollte sichergestellt sein, dass Ihr Storage Pool und Ihre Benutzerrolle das Löschen zulassen, damit die Löschoption bei Bedarf verfügbar ist.
+
+* Der Storage Pool darf keine Volumes enthalten.
+* Der Storage Pool muss sich im Status „Ready“ oder „Error“ befinden.
+* Sie benötigen die Administratorrolle für NetApp Google Cloud Volumes.
+
+
+
+
+[[delete-a-storage-pool]]
+== Löschen eines Storage Pools
+
+Der Storage Pool sollte nur gelöscht werden, wenn Sie sicher sind, dass nichts davon abhängt, denn dieser Vorgang kann nicht rückgängig gemacht werden.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Storage* > *Google Cloud NetApp Volumes*.
+. In der Tabelle der Storage-Pools erfolgt die Auswahl von image:screenshot_gallery_options.gif["Ein Symbol mit drei Punkten."] für den Storage-Pool und anschließend von *Löschen*.
+. Zur Bestätigung wird im Bestätigungsdialog der Text *delete* eingegeben, anschließend wird *Delete* ausgewählt.
+
+
+.Ergebnis
+Der Status des Storage Pools ändert sich zu „Wird gelöscht“. Nach Abschluss des Löschvorgangs entfernt Workload Factory den Storage Pool aus der Tabelle. Wenn der Löschvorgang fehlschlägt, bleibt der Storage Pool in der Tabelle, und in link:../admin/monitor-operations.html["Tracker"] wird eine Fehlermeldung angezeigt.

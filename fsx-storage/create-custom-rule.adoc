@@ -14,7 +14,7 @@ summary: Eine benutzerdefinierte Architekturregel in natürlicher Sprache erstel
 
 
 [role="lead"]
-In Workload Factory lassen sich benutzerdefinierte Regeln erstellen, um Ihre FSx for ONTAP Ressourcen zu prüfen. Die Regeln können in einfacher Sprache beschrieben werden, und der KI-Regelerrichter wandelt Ihre Anfrage in eine validierte Regel um.
+In Workload Factory lassen sich benutzerdefinierte Regeln erstellen, um Ihre FSx for ONTAP Ressourcen zu prüfen. Wenn die Regeln in einfacher Sprache beschrieben werden, wandelt Workload Factory die Anfrage in eine validierte Regel um.
 
 .Über diese Aufgabe
 Der Prozess zum Einrichten von Regeln führt Sie durch jeden Schritt: die Erstellung der Regel, die Überprüfung, wie die KI sie verstanden hat, und die Kontrolle der Ergebnisse vor der Planung regelmäßiger Überprüfungen. Sie behalten während des gesamten Prozesses die Kontrolle. Das System schlägt auf Grundlage Ihres Prompt eine Regel vor, aber es geschieht nichts, bis Sie sie genehmigen.
@@ -34,11 +34,16 @@ NOTE: Wenn Ihr Kontoadministrator die KI-Funktionen deaktiviert hat, wird Ihnen 
 [[create-a-rule]]
 == Regel erstellen
 
+Beschreiben Sie die gewünschte Überprüfung, damit Sie die Regel vor der Ausführung auf Ihren Ressourcen prüfen können.
+
 .Schritte
 . Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
-. Die Auswahl erfolgt über das Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol"] und anschließend über Workloads > Well-architected > Rule Errichter.
+. Anschließend steht im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol"] Workloads > Well-architected > Custom rules zur Auswahl.
 +
-Wenn Sie den Errichter öffnen, werden Beispielaufforderungen angezeigt, die beim Schreiben Ihrer benutzerdefinierten Regel unterstützen. Es besteht die Möglichkeit, *Aufforderung kopieren* auszuwählen, um eine Beispielaufforderung in das Textfeld des KI-Dialogs zu übernehmen.
+Wenn Sie „Benutzerdefinierte Regeln“ öffnen, werden Ihnen Beispielaufforderungen angezeigt, die Ihnen beim Schreiben Ihrer benutzerdefinierten Regel helfen. Sie können „Aufforderung kopieren“ auswählen, um eine Beispielaufforderung in das Textfeld des KI-Dialogs zu kopieren.
+
++
+Wenn Sie benutzerdefinierte Regeln aus einer well-architected Konfiguration geöffnet haben, ist der Prompt bereits ausgefüllt und wird nicht übermittelt. Vor dem Fortfahren ist der Prompt zu bearbeiten.
 
 . Geben Sie im Feld *Regel erstellen* Ihre Regelbeschreibung in natürlicher Sprache ein. Seien Sie so spezifisch wie möglich in Bezug auf:
 +
@@ -59,7 +64,7 @@ Die KI analysiert Ihre Eingabeaufforderung und generiert eine Regeldefinition.
 [[review-the-ai-interpretation]]
 == KI-Interpretation überprüfen
 
-Der Regelgenerator zeigt Folgendes an:
+Die Seite zeigt Folgendes an:
 
 Geparste Interpretation:: Wie die KI Ihre Eingabe in einfacher Sprache verstanden hat.
 Regeldefinition:: Die strukturierte Regel umfasst Ressourcentyp, Bedingungslogik und Bewertungskriterien.
@@ -123,7 +128,7 @@ Nachdem Sie Ihre Regel validiert haben, können Sie sie als Entwurf speichern od
 
 
 .Ergebnis
-Ihre benutzerdefinierte Regel wurde erstellt und ist im Regelkatalog aufgeführt. Wenn Sie einen Zeitplan festlegen, werden Ihre FSx for ONTAP Ressourcen mit der angegebenen Häufigkeit geprüft. Wenn Sie die Regel später bearbeiten, führt Sie das System durch dieselben Schritte, Chat, Überprüfung, Genehmigung und Validierung, bevor Sie die aktualisierte Version speichern.
+Ihre benutzerdefinierte Regel wurde erstellt und ist im Regelkatalog aufgeführt. Wenn Sie einen Zeitplan festlegen, werden Ihre FSx for ONTAP Ressourcen mit der angegebenen Häufigkeit geprüft. Wenn Sie mit einer well-architected Konfiguration begonnen haben, weist die Regelbeschreibung darauf hin, dass die Regel auf dieser Konfiguration basiert. Die ursprüngliche Konfiguration wird nicht geändert oder entfernt. Wenn Sie die Regel später bearbeiten, führt Sie das System durch dieselben Schritte, Chat, Überprüfung, Genehmigung und Validierung, bevor Sie die aktualisierte Version speichern.
 
 
 

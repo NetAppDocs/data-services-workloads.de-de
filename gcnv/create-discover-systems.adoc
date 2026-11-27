@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: gcnv/create-discover-systems.html 
-keywords: Google Cloud NetApp Volumes, gcnv, volumes, create system, delete system, access key, secret key, region, availability zones, discover, storage capacity, iops, throughput, security group, security, NetApp Console 
-summary: Cloud Storage-Systeme erstellen oder entdecken, um Volumes und zusätzliche Datenservices über die NetApp Console hinzuzufügen und zu managen. 
+keywords: Google Cloud NetApp Volumes, gcnv, add system, system name, credentials, region, NetApp Console 
+summary: Durch das Hinzufügen eines Google Cloud NetApp Volumes Systems zur NetApp Console lassen sich seine Storage Pools, Volumes und Datenservices managen. 
 ---
-= Erstellen oder Erkennen von Google Cloud NetApp Volumes Systemen in NetApp Console
+= Hinzufügen eines Google Cloud NetApp Volumes Systems in NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,33 +14,30 @@ summary: Cloud Storage-Systeme erstellen oder entdecken, um Volumes und zusätzl
 
 
 [role="lead"]
-In der NetApp Console können Sie Google Cloud NetApp Volumes systems erkennen und Volumes sowie zusätzliche Datenservices managen.
+Sie können ein Google Cloud NetApp Volumes System hinzufügen, um dessen Storage-Pools und Volumes über die NetApp Console zu managen.
 
 
 
-[[discover-an-existing-cloud-storage-system]]
-== Ein vorhandenes Cloud Storage-System entdecken
+[[add-a-system]]
+== Fügen Sie ein System hinzu
 
-Die Erkennung Ihrer Storage Systeme erfolgt auf der Seite Discoverable systems.
+Registrierung des Projekts, das Sie managen möchten, damit Workload Factory seine Storage Pools in jeder Region einbezieht.
 
 .Bevor Sie beginnen
-In Workload Factory erfolgt die Angabe Ihrer Zugangsdaten für Ihre Google Cloud NetApp Volumes.
-
-.Über diese Aufgabe
-Sie können ein Cloud Storage-System innerhalb eines Kontos nur einmal erkennen und es einem Arbeitsbereich zuordnen. Das Storage-System kann später entfernt und einem anderen Arbeitsbereich neu zugeordnet werden.
+Hinzufügen von Anmeldeinformationen für Ihr Google Cloud NetApp Volumes Projekt in Workload Factory link:add-credentials.html["Informationen zum Hinzufügen von Anmeldeinformationen"].
 
 .Schritte
-. Im Menü NetApp Console erfolgt die Auswahl von *Storage*, dann *Management* und anschließend *Discoverable systems*.
-. Die Anzahl der ermittelten Cloud Storage-Systeme wird angezeigt. Die Auswahl erfolgt über *Discover*.
-. Zum Hinzufügen zur Seite „Systeme“ ist die Auswahl eines oder mehrerer Storage-Systeme und von *Discover* erforderlich.
+. Im Menü der NetApp Console wird *Storage* > *Management* > Systems und dann *Add system* > *Google Cloud Platform* ausgewählt.
+. Die Auswahl von *Discover* erfolgt unter *Google Cloud NetApp Volumes*.
+. Geben Sie einen Namen für das System ein.
+. Auswählen der Anmeldeinformationen für das System.
+. Optional ist die Auswahl einer Region möglich. Ohne Auswahl einer Region deckt das System alle Regionen ab.
++
+
+NOTE: Die Region schränkt die Erkennung nicht ein. Workload Factory erkennt Storage Pools in jeder Region anhand der Anmeldeinformationen. Die von Ihnen ausgewählte Region bestimmt, was das System auf der Arbeitsfläche anzeigt und was Compliance und DRaaS verwenden.
+
+. Die Option *Discover* kann ausgewählt werden.
 
 
-[NOTE]
-====
-* Wenn Sie ein unbenanntes Storage-System auswählen, erhalten Sie eine Aufforderung, einen Namen für das System einzugeben.
-* Wenn Sie ein Storage-System auswählen, für dessen Management über die Console nicht die erforderlichen Anmeldeinformationen vorhanden sind, wird eine Aufforderung angezeigt, Anmeldeinformationen mit den erforderlichen Berechtigungen auszuwählen.
-
-
-====
 .Ergebnis
-Die Console zeigt Ihr erkanntes System auf der Seite „Systeme“ an. Sie können Ihre Storage-Systeme auf verschiedene Weise managen, beispielsweise über Workloads in der NetApp Console sowie mit ONTAP System Manager oder mit den Storage-Management-Tools Ihres Cloud-Providers.
+Die NetApp Console zeigt das System auf der Seite „Systeme“ an. Sie können beliebig viele Systeme mit denselben Anmeldeinformationen hinzufügen.

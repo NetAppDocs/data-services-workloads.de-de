@@ -17,9 +17,16 @@ Ihre Speicherpools von Google Cloud NetApp Volumes und deren Details lassen sich
 . Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
 . Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Storage* > *Google Cloud NetApp Volumes*.
 . Mithilfe der Filter *Projekte*, *Anmeldeinformationen* und *Regionen* lässt sich der Umfang der angezeigten Storage-Pools eingrenzen.
++
+Wenn Sie diese Seite öffnen, indem Sie in einem System von Google Cloud NetApp Volumes *Enter system* auswählen, zeigen die Filter bereits das Projekt, die Anmeldeinformationen und die Region dieses Systems an. Bei einem System, das alle Regionen abdeckt, sind beim Öffnen alle Regionen ausgewählt.
+
 . Die Tabelle der Speicherpools zeigt Details wie Name, Status, Servicelevel und Kapazität.
 +
 Das Servicelevel eines Speicherpools ist Standard, Premium, Extreme, Flex File oder Flex Unified. Der Modus zeigt für Flex Unified Storage-Pools Default oder ONTAP und für alle anderen Servicelevel Default an.
 
 . Durch Auswählen des Namens eines Speicherpools öffnen Sie dessen Details, einschließlich Durchsatz und Beschreibung.
+
+
+.Verwandte Informationen
+* link:delete-storage-pool.html["Löschen eines Google Cloud NetApp Volumes Storage-Pools"]
 

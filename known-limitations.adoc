@@ -319,3 +319,10 @@ Bei der Registrierung von Oracle Database auf SUSE Linux Enterprise Server 12 in
 === Erforderliche Bedienerberechtigungen
 
 NetApp Workload Factory für EDA benötigt Operator-Berechtigungen, um korrekt zu funktionieren.
+
+
+
+[[latency-breakdown-for-dp-volumes]]
+=== Latenzaufschlüsselung für DP Volumes
+
+Die Komponentenaufschlüsselung in der grundlegenden Latenzanalyse ist für Datensicherungs-Volumes (DP) nicht verfügbar.

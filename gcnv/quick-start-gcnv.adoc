@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: gcnv/quick-start-gcnv.html 
 keywords: set up google cloud netapp volumes, quick start,system 
-summary: Der Einstieg in Google Cloud NetApp Volumes erfolgt durch das Zuweisen von NetApp Console Rollen, das Hinzufügen von Anmeldeinformationen und das Erkennen eines Systems. 
+summary: Der Einstieg in Google Cloud NetApp Volumes erfolgt durch das Zuweisen von Rollen in NetApp Console, das Hinzufügen von Anmeldeinformationen und das Hinzufügen eines Systems. 
 ---
 = Schnellstart für Google Cloud NetApp Volumes
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Der Einstieg in Google Cloud NetApp Volumes erfolgt durch das Zuweisen 
 
 
 [role="lead"]
-Der Einstieg in Google Cloud NetApp Volumes erfolgt durch das Zuweisen Ihrer NetApp Console Rolle, das Hinzufügen von Anmeldeinformationen und die Erkennung eines Systems.
+Für den Einstieg in Google Cloud NetApp Volumes weisen Sie Ihre NetApp Console Rolle zu, fügen Anmeldeinformationen hinzu und fügen ein System hinzu.
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Eins"] link:../gcnv/add-roles.html["Rollen zuweisen"]
 [role="quick-margin-para"]
@@ -26,4 +26,4 @@ In der NetApp Console lassen sich Anmeldeinformationen für Google Cloud NetApp 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Drei"] link:../gcnv/create-discover-systems.html["Fügen Sie ein System hinzu"]
 [role="quick-margin-para"]
-In der NetApp Console erfolgt die Ermittlung eines Systems anhand der Anmeldeinformationen, des Google Cloud-Projekts und der unterstützten Region.
+In der NetApp Console erfolgt das Hinzufügen eines Systems mithilfe der Anmeldeinformationen. Optional ist die Auswahl einer Region möglich.
