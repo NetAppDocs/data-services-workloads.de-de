@@ -7,7 +7,7 @@ summary: 'NetApp bietet Unterstützung für die NetApp Console auf verschiedene 
 = Hilfe zu NetApp Console Cloud-Services
 :allow-uri-read: 
 :icons: font
-:imagesdir: ./media/
+:imagesdir: https://docs.netapp.com/us-en/console-family/media/
 
 
 [role="lead"]
@@ -87,7 +87,7 @@ Anhänge sind auf 25 MB pro Datei beschränkt. Die folgenden Dateierweiterungen 
 
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/console-family/main/media/screenshot-create-case.png["Ein Screenshot des Formulars „Fall erstellen“, mit dem Sie einen Fall beim NetApp Support erstellen können."]
+image:screenshot-create-case.png["Ein Screenshot des Formulars „Fall erstellen“, mit dem Sie einen Fall beim NetApp Support erstellen können."]
 
 
 
@@ -141,10 +141,10 @@ Die Seite *Fallverwaltung* zeigt offene Fälle an, die mit dem NSS-Konto verknü
 ** Unter *Fälle der Organisation* auf *Anzeigen* auswählen, um alle mit Ihrem Unternehmen verknüpften Fälle anzuzeigen.
 ** Der Datumsbereich kann geändert werden, indem entweder ein genauer Datumsbereich oder ein anderer Zeitraum ausgewählt wird.
 ** Der Inhalt der Spalten filtern.
-** Ändern Sie die in der Tabelle angezeigten Spalten, indem Sie image:https://raw.githubusercontent.com/NetAppDocs/console-family/main/media/icon-table-columns.png["Das Plus-Symbol, das in der Tabelle erscheint"] auswählen und dann die Spalten wählen, die Sie anzeigen möchten.
+** Ändern Sie die in der Tabelle angezeigten Spalten, indem Sie image:icon-table-columns.png["Das Plus-Symbol, das in der Tabelle erscheint"] auswählen und dann die Spalten wählen, die Sie anzeigen möchten.
 
 
-. Verwalten Sie einen bestehenden Fall, indem Sie image:https://raw.githubusercontent.com/NetAppDocs/console-family/main/media/icon-table-action.png["Ein Symbol mit drei Punkten, das in der letzten Spalte der Tabelle erscheint"]eine der verfügbaren Optionen auswählen:
+. Verwalten Sie einen bestehenden Fall, indem Sie image:icon-table-action.png["Ein Symbol mit drei Punkten, das in der letzten Spalte der Tabelle erscheint"]eine der verfügbaren Optionen auswählen:
 +
 ** *Fall ansehen*: Vollständige Details zu einem bestimmten Fall anzeigen.
 ** *Fallnotizen aktualisieren*: Zusätzliche Details zu Ihrem Problem können angegeben oder *Dateien hochladen* ausgewählt werden, um bis zu fünf Dateien anzuhängen.
