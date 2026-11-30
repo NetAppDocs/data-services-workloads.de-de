@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: gcnv/create-volume.html 
+keywords: create volume, volume, file access, block access, host group, export rule, Flex Unified, ONTAP-mode 
+summary: Erstellung eines Volumes auf einem Flex Unified ONTAP-Modus-Storage-Pool für Google Cloud NetApp Volumes in NetApp Workload Factory. 
+---
+= Erstellen eines Volumes auf einem Flex Unified Storage-Pool in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ein Volume kann in einem Flex Unified ONTAP-mode Storage-Pool bereitgestellt werden, ohne dass die ONTAP CLI oder die REST API erforderlich sind.
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+* Vor dem Erstellen des Volume sollten ein geeigneter Storage Pool und die richtige Rolle vorhanden sein.
+* Sie benötigen einen Flex Unified ONTAP-mode Storage-Pool im Status „Bereit“.
+* Sie benötigen die Administratorrolle für NetApp Google Cloud Volumes.
+
+
+
+
+[[create-a-volume]]
+== Erstellen Sie ein Volumen
+
+Der Zugriffstyp richtet sich danach, wie Clients oder Hosts das Volume nutzen werden, da dies bestimmt, welche Einstellungen zu konfigurieren sind.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer* > *Google Cloud NetApp Volumes* erfolgt die Auswahl.
+. *Volume erstellen* auswählen.
+. Unter *Storage pool* erfolgt die Auswahl des Projekts, der Anmeldeinformationen und der Region sowie anschließend eines Storage Pool. Es sind nur Ready Flex Unified ONTAP-mode Storage Pools verfügbar.
+. In *Volume name* wird ein Name für das Volume eingegeben. Der Name kann nach dem Erstellen des Volumes nicht mehr geändert werden. Optional kann eine Beschreibung eingegeben werden.
+. Unter *Volumegröße* erfolgt die Eingabe der Größe und die Auswahl der Einheit. Der zulässige Bereich hängt davon ab, ob im Storage Pool große Volumes aktiviert sind.
+. Unter *Access* erfolgt die Auswahl des Zugriffstyps.
++
+** *Dateizugriff*: Auswahl eines Protokolls, Eingabe eines oder mehrerer Freigabenamen und anschließendes Festlegen der Exportregel für die Clients, die auf das Volume zugreifen können.
+** *Blockzugriff*: Das Betriebssystem des Hosts wird ausgewählt, und anschließend wird eine Hostgruppe ausgewählt oder hinzugefügt. Workload Factory erstellt die LUN automatisch. Blockzugriff ist nicht verfügbar, wenn für den Storage Pool große Volumes aktiviert sind.
+
+
+. Optional: In *Labels* lassen sich Labels als Schlüssel-Wert-Paare hinzufügen.
+. *Erstellen* auswählen.
+
+
+.Ergebnis
+Workload Factory führt Sie zurück zum Volumes explorer. Der Volume-Status wird so lange als „Wird erstellt“ angezeigt, bis der Vorgang abgeschlossen ist. Die Erstellung läuft weiter, auch wenn Sie die Seite verlassen. Wenn die Erstellung fehlschlägt, wird das Volume aus der Tabelle entfernt, und der Fehler wird in link:../admin/monitor-operations.html["Tracker"] angezeigt.
