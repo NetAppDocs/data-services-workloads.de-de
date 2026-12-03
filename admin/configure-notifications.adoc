@@ -199,10 +199,4 @@ Workload Factory sendet Benachrichtigungen für die folgenden Ereignisse:
 
 
 | Replikationsverzögerung | Die Replikation dauert länger als erwartet. | Replication | Kritisch | Allgemeiner Storage | FSx for ONTAP Dateisysteme 
-
-
-| Die Erstellung des benutzerdefinierten Dashboards war erfolgreich | Ihr individuelles Dashboard wurde erfolgreich erstellt und ist bereit zur Anzeige. | Benutzerdefinierte Dashboards | Erfolg | Allgemeiner Storage | Workload Factory Konto 
-
-
-| Erstellung eines benutzerdefinierten Dashboards fehlgeschlagen | Workload Factory konnte Ihr benutzerdefiniertes Dashboard nicht erstellen. Das Dashboard kann erneut erstellt werden. | Benutzerdefinierte Dashboards | Fehler | Allgemeiner Storage | Workload Factory Konto 
 |===
