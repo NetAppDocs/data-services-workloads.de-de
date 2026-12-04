@@ -1,0 +1,46 @@
+---
+sidebar: sidebar 
+permalink: oci/split-cloned-volume.html 
+keywords: split clone volume, split cloned volume, flexclone, flexvol volume, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Ein geklontes OCI NetApp Storage Service FlexVol volume kann in NetApp Workload Factory von seinem übergeordneten Volume getrennt werden, damit der Klon zu einem normalen lesen/schreiben FlexVol volume wird. 
+---
+= Klon-Teilung eines geklonten OCI NetApp Storage Service Volumes in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Trennen Sie ein geklontes Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) FlexVol volume von seinem übergeordneten Volume, um den Klon zu einem normalen lesen/schreiben FlexVol volume in NetApp Workload Factory zu machen.
+
+Die Daten sind während der Klon-Teilung auf dem Klon und dem übergeordneten Volume zugänglich. Der Prozess der Klon-Teilung aktualisiert nur Metadaten und erfordert minimale E/A-Vorgänge. Es werden keine Datenblöcke kopiert.
+
+.Über diese Aufgabe
+Diese Bedingungen gelten für die Klon-Teilung:
+
+* Während der Teilung des FlexClone Volumes können keine neuen Snapshots erstellt werden.
+* Ein FlexClone Volume kann nicht von seinem übergeordneten Volume getrennt werden, wenn das FlexClone Volume zu einer Datensicherungsbeziehung gehört.
+* Wenn das FlexClone volume während der Aufteilung offline genommen wird, wird der Aufteilungsvorgang angehalten. Wenn das FlexClone volume wieder online ist, wird der Aufteilungsvorgang fortgesetzt.
+* Nach der Aufteilung benötigen sowohl das übergeordnete FlexVol Volume als auch der Klon den vollen Speicherplatz, der durch ihre Volume-Garantien bestimmt wird.
+* Nachdem Sie ein FlexClone Volume von seinem übergeordneten Volume getrennt haben, können Sie die beiden nicht wieder zusammenführen.
+
+
+.Bevor Sie beginnen
+Vor der Teilung eines geklonten Volume gelten folgende Anforderungen:
+
+* Sie müssen link:add-credentials-oci.html["Anmeldeinformationen mit der Berechtigungsrichtlinie _operations and remediation_ gewähren"^] in Workload Factory.
+* Für die Klon-Teilung eines geklonten Volume ist die Zuordnung eines Links erforderlich. link:create-link.html["Erfahren Sie, wie Sie einen bestehenden Link verknüpfen oder einen neuen Link erstellen und verknüpfen"^]. Nach der Zuordnung des Links können Sie zu dieser Aufgabe zurückkehren.
+* Das FlexClone volume muss online sein, wenn der Split-Vorgang beginnt.
+* Das übergeordnete Volume muss online sein, damit die Aufteilung erfolgreich ist.
+
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Im Aktionsmenü des geklonten Volumes steht die Klon-Teilung zur Auswahl.
+. Auszuwählen sind *Datenschutzaktionen* und anschließend *Geklontes Volume aufteilen*.
+. Im Dialogfeld „Split volume“ erfolgt die Bestätigung der Aufteilung.
+
+
+.Ergebnis
+Das geklonte Volume wird von seinem übergeordneten Volume getrennt und erscheint im Volumes explorer als normales FlexVol volume.

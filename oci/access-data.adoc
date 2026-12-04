@@ -1,0 +1,29 @@
+---
+sidebar: sidebar 
+permalink: oci/access-data.html 
+keywords: access data, mount point, mount command, mount volumes, mount clients, nfs, smb, cifs, oci nss, oracle cloud infrastructure 
+summary: In NetApp Workload Factory ist der Mount-Befehl für OCI NetApp Storage Service Volumes verfügbar, damit Sie die Volumes auf NFS- und SMB/CIFS-Clients einbinden können. 
+---
+= Zugriff auf Ihre OCI NetApp Storage Service Volumendaten
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Der Mount-Befehl für ein Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS)-Volume in NetApp Workload Factory steht zur Verfügung, sodass Sie das Volume auf NFS-Clients oder als SMB/CIFS-Freigabe einbinden können.
+
+
+
+[[get-the-mount-command-for-a-volume]]
+== Den Mount-Befehl für ein Volume abrufen
+
+Der Mount-Befehl für ein Volume zum Mounten des Volumes als SMB/CIFS-Freigabe oder auf einem NFS-Client.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer*.
+. Wählen Sie das Aktionsmenü für das Volume, dann *Grundlegende Aktionen* und anschließend *Einbindungsbefehl anzeigen*.
+. Im Dialogfeld „Mount command“ wird *Copy* ausgewählt, um den Befehl für den NFS-Mountpunkt oder die SMB/CIFS-Freigabe zu kopieren. Anschließend erfolgt die Eingabe des kopierten Befehls im Terminal.
+. *Schließen* auswählen.
+

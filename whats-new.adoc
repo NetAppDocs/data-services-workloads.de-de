@@ -43,7 +43,7 @@ Workload Factory umfasst nun die folgenden SAP HANA Konfigurationen in der well-
 * *Volume-Stil*: empfiehlt FlexVol Volumes für SAP HANA-Daten-, Log- und gemeinsam genutzte Volumes.
 * *NFS TCP maximale Übertragungsgröße*: Empfohlen wird, die maximale NFS TCP-Übertragungsgröße auf Storage-VMs, die SAP HANA bereitstellen, auf 262144 festzulegen.
 * *Subnetzplatzierung*: Es wird empfohlen, die EC2-Instanz, auf der SAP HANA ausgeführt wird, im selben Subnetz wie das Dateisystem bereitzustellen, das die SAP HANA-Volumes enthält.
-* *Anwendungskonsistente Snapshots*: Zum Schutz von SAP HANA-Datenvolumes wird das Plug-in für SAP HANA von SnapCenter oder SAP HANA-Datensnapshots empfohlen.
+* *Anwendungskonsistente Snapshots*: Es wird empfohlen, SAP HANA Datenvolumes mit dem SnapCenter Plug-in für SAP HANA oder SAP HANA Datensnapshots zu schützen.
 * *Cold data tiering*: empfiehlt die Tiering-Richtlinie "None" für SAP HANA-Daten-, Protokoll- und gemeinsam genutzte Volumes, damit aktive Datenbankdaten auf Hochleistungs-Storage verbleiben.
 
 
@@ -61,7 +61,7 @@ Workload Factory umfasst jetzt die folgenden Kubernetes-Konfigurationen in der W
 * *Kapazitätsreserve des Volumes*: Für Volumes, die Kubernetes Persistent Volumes unterstützen, wird empfohlen, den Persistent Volume Claim zu erweitern oder eine Trident _Autogrow Policy_ zu verwenden, anstatt die Größe des Volumes zu ändern. Der Schwellenwert von 80 % bleibt unverändert.
 
 
-link:https://docs.netapp.com/us-en/data-services-workloads/fsx-storage/configuration-analysis.html["Weitere Informationen zu Best-Practice-Empfehlungen für Ihre FSx for ONTAP Dateisysteme."]=== Verbesserungen bei Google Cloud NetApp Volumes
+link:https://docs.netapp.com/us-en/data-services-workloads/fsx-storage/configuration-analysis.html["Weitere Informationen zu Best-Practice-Empfehlungen für Ihre FSx for ONTAP Dateisysteme."]
 
 
 
@@ -74,13 +74,96 @@ Diese Verbesserungen unterstützen die Erstellung von Volumes.
 
 ==== Erstellung eines Volumes auf einem Flex Unified Storage Pool
 
-Im Volumes Explorer können Sie ein Volume in einem Storage-Pool von Ready Flex Unified ONTAP erstellen. Damit können Sie Storage einrichten, ohne die ONTAP CLI oder die REST API zu verwenden.
+Sie können im Volumes Explorer ein Volume in einem Ready Flex Unified ONTAP Storage-Pool erstellen, um Storage einzurichten, ohne die ONTAP CLI oder die REST API zu verwenden.
 
 Zur Auswahl stehen Dateizugriff oder Blockzugriff. Blockzugriff ist nicht verfügbar, wenn große Volumes für den Storage Pool aktiviert sind.
 
 Die Erstellung des Volumes wird auch nach dem Verlassen der Seite fortgesetzt. Wenn die Erstellung fehlschlägt, wird der Fehler in Tracker angezeigt.
 
 link:https://docs.netapp.com/us-en/data-services-workloads/gcnv/create-volume.html["Informationen zum Erstellen eines Volumens"]
+
+
+
+[[oci-netapp-storage-service-enhancements]]
+=== Erweiterungen von OCI NetApp Storage Service
+
+Für OCI NetApp Storage Service sind die folgenden Erweiterungen verfügbar.
+
+
+
+==== Erstellung einer Storage VM für einen OCI NSS Storage-Pool
+
+In Workload Factory kann jetzt auf der Ressourcenseite eines OCI NSS-Speicherpools eine Storage VM erstellt werden. Dazu werden ein Name, ein Passwort für den  `vsadmin`Benutzer und der Sicherheitsstil des Root-Volumes eingegeben; optional können Tags hinzugefügt werden. Hat Workload Factory den schreibgeschützten ONTAP Benutzer für den Storage-Pool erstellt, erstellt sie auch den schreibgeschützten Benutzer für die neue Storage VM. Für diese Aufgabe sind Anmeldeinformationen mit der Berechtigungsrichtlinie _Erstellung und Löschung_ erforderlich.
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/create-storage-vm.html["Informationen zum Erstellen einer Storage-VM"]
+
+
+
+==== OCI NSS Storage-Pool-Tags managen
+
+Sie können jetzt im Inventar Tags für einen OCI NSS Storage Pool hinzufügen, bearbeiten und entfernen, um Ihre Ressourcen zu kategorisieren. Für diese Aufgabe sind Anmeldedaten mit der Berechtigungsrichtlinie _Operations and remediation_ erforderlich.
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-system-settings.html["Informationen zum Managen von Storage-Pool-Tags"]
+
+
+
+==== SSD-Kapazität für einen OCI NSS Storage-Pool anpassen
+
+Sie können die SSD-Storage-Kapazität eines OCI NSS Storage Pools nun manuell erhöhen, wenn die Nutzung Ihren Schwellenwert überschreitet, oder sie reduzieren, um Kosten zu sparen, wenn Sie die Kapazität nicht mehr benötigen. Für diese Aufgabe sind Anmeldeinformationen mit der Berechtigungsrichtlinie _Operations and remediation_ erforderlich.
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-storage-pool-capacity.html["Informationen zum Anpassen der Kapazität des Storage-Pools"]
+
+
+
+==== Automatisches Inode-Management für OCI NSS Storage Pools
+
+Die Inodes der Volumes können jetzt von Workload Factory automatisch gemanagt werden, sodass sie nicht mehr manuell überwacht werden müssen. Workload Factory scannt den Storage-Pool alle 30 Minuten. Die automatische Inode-Verwaltung erhöht die Anzahl der Inodes (Dateien) pro Volume bis zum zulässigen Grenzwert, basierend auf dem von Ihnen festgelegten Warnschwellenwert, der Schwellenwerterhöhung und der inkrementellen Erhöhung.
+
+Für diese Funktion sind ein Link und Anmeldeinformationen mit der Berechtigungsrichtlinie _Operations and remediation_ erforderlich.
+
+link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-storage-pool-capacity.html["Informationen zum Aktivieren der automatischen Inode-Verwaltung"]
+
+
+
+==== Erstellen, Anzeigen und Löschen von OCI NSS Volumes
+
+Im Volumes explorer in Workload Factory können jetzt OCI NSS Volumes erstellt, angezeigt und gelöscht werden. Beim Erstellen eines Volumes werden die Storage VM, der Volume-Stil, die Größe und der Dateizugriff (NFS, SMB/CIFS oder beides) oder der Blockzugriff (iSCSI) ausgewählt sowie die Storage-Effizienz, die Snapshot-Richtlinie und die Tiering-Richtlinie festgelegt. Ein Volume kann geöffnet werden, um seine Details anzuzeigen, und der Mount-Befehl kann kopiert werden, um das Volume auf einem NFS-Client oder als SMB/CIFS-Freigabe einzubinden. Zum Erstellen und Löschen von Volumes sind Anmeldeinformationen mit der Berechtigungsrichtlinie _Creation and deletion_ erforderlich.
+
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/create-volume.html["Informationen zum Erstellen eines Volumens"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/view-volume-details.html["Anzeigen von Volumendetails"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/access-data.html["Informationen zum Anzeigen des Mount-Befehls"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/delete-volume.html["Informationen zum Löschen eines Volumes"]
+
+
+
+
+==== Managen von OCI NSS Volume-Einstellungen und Kapazität
+
+Im Volumes explorer können Sie nun die folgenden Einstellungen für OCI NSS volumes managen. Für diese Aufgaben benötigen Sie Anmeldeinformationen mit der Berechtigungsrichtlinie _Operations and remediation_.
+
+* *Volume-Einstellungen*: Workload ändern, Verbindungspunkte (Verbindungspfade) managen, Volume-Tags bearbeiten und Storage-Effizienz ein- oder ausschalten.
+* *Volume-Kapazität*: Mit *Volume-Kapazität* lässt sich die bereitgestellte Größe eines Volumes erhöhen oder verringern, oder Volume-Autogrow aktivieren, sodass das Volume automatisch bis zu einer maximalen Größe erweitert wird.
+* *Snapshot-Richtlinie*: Zuweisen oder Entfernen einer Snapshot-Richtlinie für ein Volume.
+* *Tiering-Richtlinie*: Änderung der Tiering-Richtlinie, die Daten zwischen dem SSD Storage-Tier und dem Kapazitätspool Storage-Tier verschiebt.
+* *NFS-Exportrichtlinie*: Steuerung, welche NFS-Clients auf ein Volume zugreifen können und welche Zugriffsrechte sie haben.
+* *SMB/CIFS-Freigaben*: SMB/CIFS-Freigaben erstellen, ändern und löschen sowie steuern, welche Benutzer und Gruppen darauf zugreifen können.
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-volume-settings.html["Informationen zum Managen von Volume-Einstellungen"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-volume-capacity.html["Informationen zum Managen der Volumenkapazität"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-snapshot-policy.html["Zuweisen einer Snapshot-Richtlinie"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/change-tiering-policy.html["Informationen zum Ändern der Tiering-Richtlinie"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-nfs-export-policy.html["Informationen zum Managen der NFS-Exportrichtlinie"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/manage-cifs-share.html["Informationen zum Managen von SMB/CIFS-Freigaben"]
+
+
+
+
+==== Klonen von OCI NSS Volumes und Aufteilen von Klonen
+
+Es kann nun ein OCI NSS Volume geklont werden, um für Tests eine Kopie zum lesen/schreiben zu erstellen, ohne Benutzern Zugriff auf Produktionsdaten zu geben. Wenn der Klon zu einem unabhängigen Volume werden soll, kann er von seinem übergeordneten Volume getrennt werden. Zum Klonen sind Anmeldedaten mit der Berechtigungsrichtlinie _Creation and deletion_ erforderlich.
+
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/clone-volume.html["Informationen zum Klonen eines Volumes"]
+* link:https://docs.netapp.com/us-en/data-services-workloads/oci/split-cloned-volume.html["Aufteilen eines geklonten Volumes"]
+
 
 
 

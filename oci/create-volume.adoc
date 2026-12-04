@@ -1,0 +1,101 @@
+---
+sidebar: sidebar 
+permalink: oci/create-volume.html 
+keywords: create volume, oci nss volume, flexvol, flexgroup, nfs, smb, cifs, iscsi, oci nss, oracle cloud infrastructure 
+summary: Nachdem Sie einen OCI NetApp Storage Service Storage-Pool identifiziert haben, erstellen Sie in NetApp Workload Factory Volumes, um Ihre Daten zu gruppieren und zu steuern, wie Clients darauf zugreifen. 
+---
+= Erstellung eines OCI NetApp Storage Service Volume in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Nach der Identifizierung eines Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) Storage-Pools lassen sich in NetApp Workload Factory Volumes als virtuelle Ressourcen zur Gruppierung Ihrer Daten erstellen.
+
+
+
+[[about-this-task]]
+== Über diese Aufgabe
+
+OCI NSS Volumes gruppieren Daten virtuell und legen fest, wie Daten gespeichert werden und welche Zugriffsart für Ihre Daten gilt. Die in einem Volume gespeicherten Daten belegen in erster Linie SSD Storage. Je nach Tiering-Richtlinie des Volumes können die Daten auch Capacity Pool Storage belegen. Sie legen die Größe eines Volumes bei der Erstellung fest und können sie später ändern.
+
+Sie können die folgenden Protokolle für Ihre Volumes verwenden:
+
+* SMB/CIFS: Dateispeicherprotokoll für Windows-Betriebssysteme
+* NFS: Dateispeicherprotokoll für Unix-Betriebssysteme
+* iSCSI: Blockspeicherprotokoll
+
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+Vor dem Erstellen eines Volumes sind die folgenden Voraussetzungen zu beachten:
+
+* Sie benötigen einen OCI NSS Storage-Pool in der Workload Factory Managementplattform link:create-discover-systems.html["Informationen zum Erkennen eines OCI NSS Storage-Systems"].
+* Sie müssen über eine Storage VM verfügen. link:create-storage-vm.html["Informationen zum Erstellen einer Storage-VM"].
+* In Workload Factory ist link:add-credentials-oci.html["Anmeldeinformationen mit der Berechtigungsrichtlinie _Erstellung und Löschung_ gewähren"^] erforderlich.
+* Für den Protokollzugriff ist Folgendes erforderlich:
++
+** Um den Zugriff auf das Volume zu konfigurieren, müssen Sie einen Link zuordnen. link:create-link.html["Erfahren Sie, wie Sie einen bestehenden Link verknüpfen oder einen neuen Link erstellen und verknüpfen"]. Nach dem Zuordnen des Links kehren Sie zu dieser Aufgabe zurück.
+** Sie müssen den Zugriff für das von Ihnen ausgewählte Protokoll konfigurieren: SMB/CIFS, NFS oder iSCSI.
+
+
+
+
+
+
+[[create-a-volume]]
+== Erstellen Sie ein Volumen
+
+Die Erstellung eines Volume ist über die Workload Factory Managementplattform möglich. Die REST API in der Codebox eignet sich auch zur Automatisierung der Volume-Erstellung. link:../admin/use-codebox.html#how-to-use-codebox["Informationen zur Verwendung von Codebox für die Automatisierung"].
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. *Volume erstellen* auswählen.
+. Auf der Seite „Volume erstellen“ sind unter „Allgemeine Details“ die folgenden Angaben erforderlich:
++
+** *Details zum Storage-Pool*:
++
+*** *Mandant*: Auswahl des Mandanten, in dem das Volume erstellt werden soll.
+*** *Region*: Auswahl der Region, in der das Volume erstellt werden soll.
+*** *Name des Speicherpools*: Auswahl des Speicherpools, in dem das Volume erstellt wird.
+
+
+** *Volume-Details*:
+** *Volume-Name*: Ein Name für das Volume.
+** *Name der Speicher-VM*: Auswahl der Storage VM, die das Volume hostet.
+** *Volume-Stil*: Auswahl von *FlexVol* oder *FlexGroup* Volume.
++
+*** Ein _FlexVol Volume_ ist eine Art von logischem Speicher in ONTAP, mit dem Sie Daten verwalten können. Der FlexVol Volume-Stil ist standardmäßig ausgewählt.
+*** Ein FlexGroup Volume ist ein NAS-Container für Scale-out, der hohe Performance sowie automatische Lastverteilung und Skalierbarkeit bietet. Es besteht aus mehreren Mitglieds-Volumes (Bestandteilen), die den Datenverkehr transparent gemeinsam nutzen.
+
+
+** *Volumengröße*: Hier werden die Volumengröße und die Einheit angegeben.
+
+
+. Unter „Effizienz und Schutz“ sind folgende Details anzugeben:
++
+** *Snapshot-Richtlinie*: Hier wird die Snapshot-Richtlinie ausgewählt, mit der die Häufigkeit und Aufbewahrungsdauer von Snapshots festgelegt werden. Vorhandene Snapshot-Richtlinien werden angezeigt, wenn link:create-link.html["einen Link verknüpfen"].
+
+
+. Unter „Erweiterte Konfiguration“ werden die folgenden Details angegeben. Die Felder in diesem Abschnitt unterscheiden sich je nach ausgewähltem Volume-Stil.
++
+** *Verbindungspfad*: Als Speicherort dient die Stelle im Namespace der Storage VM, an der das Volume eingebunden ist. Der Standard-Verbindungspfad ist `/<volume-name>`.
+** *Aggregatname*: Nur für FlexVol volumes. Wählen Sie das Aggregat aus, das das neue Volume aufnehmen soll.
+** *Aggregatliste*: Nur für FlexGroup Volumes. Hinzufügen oder Entfernen von Aggregaten. Die Mindestanzahl an Aggregaten beträgt eins.
+** *Anzahl der Bestandteile*: Nur für FlexGroup Volumes. Eingabe der Anzahl der Bestandteile pro Aggregat.
+
+
+. *Erstellen* auswählen.
+
+
+.Verwandte Informationen
+* link:view-volume-details.html["Anzeige der OCI NSS Volumendetails"]
+* link:manage-volume-capacity.html["OCI NSS Volumenkapazität managen"]
+* link:manage-volume-settings.html["Management der OCI NSS Volume-Einstellungen"]
+* link:delete-volume.html["Löschen eines OCI NSS Volume"]
+

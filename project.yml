@@ -37,6 +37,10 @@ sidebar:
       entries:
       - title: Informationen zu FSx for ONTAP
         url: "/fsx-storage/learn-fsx-ontap.html"
+      - title: Schnellstart für FSx for ONTAP
+        url: "/fsx-storage/quick-start-fsx.html"
+      - title: AWS-Anmeldeinformationen zu Ihrem Workload Factory-Konto hinzufügen
+        url: "/fsx-storage/add-credentials.html"
       - title: Einsparpotenziale
         url: "/fsx-storage/explore-savings.html"
       - title: Speicherressourcen erstellen
@@ -337,25 +341,63 @@ sidebar:
         url: "/oci/learn-about-oci.html"
       - title: Schnellstart für OCI NetApp Storage Service
         url: "/oci/quick-start-oci.html"
-      - title: OCI-Anmeldeinformationen hinzufügen
+      - title: Hinzufügen von OCI-Anmeldeinformationen zu Ihrem Workload Factory-Konto
         url: "/oci/add-credentials-oci.html"
-      - title: OCI Storage Systeme im Überblick
+      - title: OCI Storage Pools entdecken
         url: "/oci/create-discover-systems.html"
-      - title: Verbindung zu einem OCI Speichersystem herstellen
+      - title: Speicherressourcen erstellen
+        entries:
+        - title: Eine Storage VM erstellen
+          url: "/oci/create-storage-vm.html"
+        - title: Erstellen Sie ein Volumen
+          url: "/oci/create-volume.html"
+      - title: Verbindung mit einem Storage-System über einen Link
         url: "/oci/create-link.html"
+      - title: Zugriff auf Ihre Daten
+        url: "/oci/access-data.html"
     - title: Schutz Ihrer Daten
       entries:
+      - title: Managen von Snapshot-Richtlinien
+        url: "/oci/manage-snapshot-policy.html"
+      - title: Ein Volume klonen
+        url: "/oci/clone-volume.html"
       - title: Erstellung eines Cyber-Vaults zum Schutz von Daten
         url: "/oci/create-cyber-vault.html"
-    - title: Verwaltung von OCI NetApp Storage Service Ressourcen
+    - title: Verwaltung von OCI NetApp Storage Service in Workload Factory
       entries:
-      - title: Konfigurationsanalyse für den OCI NetApp Storage Service
-        url: "/oci/configuration-analysis.html"
-      - title: Konfigurationen des OCI NetApp Storage Service verbessern
-        url: "/oci/improve-configurations.html"
+      - title: Implementierung bewährter Verfahren für Storage-Pools
+        entries:
+        - title: Konfigurationsanalyse für den OCI NetApp Storage Service
+          url: "/oci/configuration-analysis.html"
+        - title: Implementierung gut konzipierter Konfigurationen von Storage-Pools
+          url: "/oci/improve-configurations.html"
+      - title: Volumes verwalten
+        entries:
+        - title: Volumendetails anzeigen
+          url: "/oci/view-volume-details.html"
+        - title: Volumenkapazität verwalten
+          url: "/oci/manage-volume-capacity.html"
+        - title: Volume-Einstellungen verwalten
+          url: "/oci/manage-volume-settings.html"
+        - title: Ändern einer Tiering-Richtlinie
+          url: "/oci/change-tiering-policy.html"
+        - title: NFS-Exportrichtlinien verwalten
+          url: "/oci/manage-nfs-export-policy.html"
+        - title: SMB/CIFS-Freigaben managen
+          url: "/oci/manage-cifs-share.html"
+        - title: Ein geklontes Volume aufteilen
+          url: "/oci/split-cloned-volume.html"
+        - title: Ein Volume löschen
+          url: "/oci/delete-volume.html"
+      - title: Speicherpools verwalten
+        entries:
+        - title: Kapazität und Inodes des Storage-Pools verwalten
+          url: "/oci/manage-storage-pool-capacity.html"
+        - title: Storage-Pooleinstellungen verwalten
+          url: "/oci/manage-system-settings.html"
     - title: Referenz
       entries:
-      - title: Berechtigungsreferenz für OCI NetApp Storage Service
+      - title: Berechtigungen für OCI NetApp Storage Service
         url: "/oci/permissions-oci.html"
   - title: Workload Factory verwalten
     entries:

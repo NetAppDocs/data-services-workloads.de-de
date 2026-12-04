@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: oci/permissions-oci.html 
 keywords: Oracle Cloud Infrastructure NetApp Storage Service,oci nss, permissions, actions 
-summary: Um die Funktionen und Services von NetApp Workload Factory zu nutzen, müssen Sie Berechtigungen erteilen, damit Workload Factory Operationen in Ihrer Cloud-Umgebung durchführen kann. 
+summary: Zu überprüfen sind die Berechtigungen für den Oracle Cloud Infrastructure NetApp Storage Service und die mandantenübergreifenden IAM-Richtlinien, die NetApp Workload Factory für den Zugriff auf Ressourcen in Ihrer OCI-Tenancy benötigt. 
 ---
 = OCI NetApp Storage Service Berechtigungen für NetApp Workload Factory
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: Um die Funktionen und Services von NetApp Workload Factory zu nutzen, m
 
 
 [role="lead"]
-Die für das Managen von Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS)-Ressourcen mit NetApp Workload Factory erforderlichen Berechtigungen werden überprüft.
+Im Folgenden finden Sie die IAM-Richtlinien und Berechtigungen, die NetApp Workload Factory benötigt, um Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS)-Ressourcen in Ihrem Mandanten zu managen. Diese Informationen dienen zum Erstellen der mandantenübergreifenden Richtlinie, die Workload Factory Zugriff gewährt.
 
 
 
 [[how-workload-factory-uses-oci-netapp-storage-service-permissions]]
 == Wie Workload Factory die Berechtigungen von OCI NetApp Storage Service nutzt
 
-Wenn Sie eine mandantenübergreifende Richtlinie erstellen, die die Workload Factory Identität in Ihren Mandanten zulässt, ruft Workload Factory die OCI APIs als diese NetApp-Identität auf, und OCI prüft jede Anfrage anhand der Berechtigungen, die Sie erteilt haben.
+Wenn Sie eine mandantenübergreifende Richtlinie erstellen, die die Workload Factory Identität in Ihren Mandanten zulässt, ruft Workload Factory die OCI APIs als diese NetApp Identität auf. OCI prüft jede Anfrage anhand der von Ihnen erteilten Berechtigungen.
 
 Sie geben weder Benutzerpasswörter noch API-Schlüssel weiter. Der Zugriff besteht nur, solange Ihre Richtlinie aktiv ist.
 
@@ -30,7 +30,7 @@ Sie geben weder Benutzerpasswörter noch API-Schlüssel weiter. Der Zugriff best
 [[cross-tenancy-trust]]
 == Mandantenübergreifende Vertrauensstellung
 
-NetApp betreibt die `workload-factory-OCI-SN` Gruppe in einem OCI-Mandanten von NetApp. Sie richten im Root Compartment des Mandanten eine mandantenübergreifende Richtlinie ein, die dieser Gruppe einen begrenzten, expliziten Satz von Berechtigungen in Ihrem Mandanten gewährt. Jeder OCI API-Aufruf wird pro Anfrage anhand dieser Vereinbarung geprüft; Sie können sie jederzeit prüfen und widerrufen.
+NetApp betreibt die `workload-factory-OCI-SN` Gruppe in einer OCI-Mandantschaft im Besitz von NetApp. Sie richten im Root-Compartment der Mandantschaft eine mandantenübergreifende Richtlinie ein, die dieser Gruppe einen begrenzten, expliziten Satz an Berechtigungen in Ihrer Mandantschaft gewährt. OCI prüft jeden API-Aufruf anhand dieser Richtlinie. Sie können die Richtlinie jederzeit prüfen und widerrufen.
 
 
 
@@ -39,7 +39,7 @@ NetApp betreibt die `workload-factory-OCI-SN` Gruppe in einem OCI-Mandanten von 
 
 Der Standard-Mandant für OCI NSS ist das Stamm-Compartment Ihres OCI-Mandanten.
 
-Optionalerweise können Sie, wenn Sie das Prinzip der minimalen Berechtigungen anwenden möchten, in jeder Zeile „in tenancy“ durch „in compartment“ <name> ersetzen.
+Optional kann zur Wahrung minimaler Berechtigungen in jeder Richtlinienzeile „in tenancy“ durch „in compartment <name>“ ersetzt werden.
 
 
 
@@ -48,11 +48,12 @@ Optionalerweise können Sie, wenn Sie das Prinzip der minimalen Berechtigungen a
 
 Workload Factory greift erst dann auf Ihren Mandanten in Oracle Cloud Infrastructure (OCI) zu, wenn Sie eine mandantenübergreifende Richtlinie hinzufügen, die den Workload Factory Service zulässt.
 
-Diese Richtlinie wird im Root-Compartment Ihres Mandanten erstellt. Die Richtlinie führt die genauen Berechtigungen auf, die Workload Factory verwenden darf. Jede API-Anfrage wird dagegen geprüft. Die Richtlinie kann in der OCI Console eingesehen und jederzeit widerrufen werden, um den Zugriff zu beenden.
+Die Erstellung dieser Richtlinie erfolgt im Root-Compartment Ihrer Tenancy. Die Richtlinie legt die genauen Berechtigungen fest, die Workload Factory verwenden darf, und OCI prüft jede API-Anfrage anhand dieser Richtlinie. Sie können die Richtlinie in der OCI Console überprüfen und sie jederzeit widerrufen, um den Zugriff zu beenden.
 
-Folgende Berechtigungsrichtlinie ist verfügbar.
+Folgende Berechtigungsrichtlinien stehen zur Verfügung:
 
 * *Anzeigen, planen und analysieren*: Anzeige von Ressourcen des OCI NetApp Storage Service, Informationen zum Systemstatus, Bereitstellung einer fundierten Analyse für Ihre Systeme und Aufzeigen von Einsparpotenzialen.
+* *Betrieb und Fehlerbehebung*: Umfasst operative Aufgaben wie das Anpassen der Kapazität des Storage-Systems und das Beheben von Problemen bei Ihren Storage-System-Konfigurationen.
 
 
 Die erforderlichen Richtlinien:
@@ -83,4 +84,50 @@ Admit group NetAppOpsWF of tenancy NetAppWF to read netapp-work-request in tenan
 ----
 --
 =====
+====
+Eine Überprüfung jeder Berechtigung, ihres Zwecks und der Berechtigungsrichtlinie, die sie enthält.
+
+.Berechtigungstabelle für OCI NetApp Storage Service
+[%collapsible]
+====
+[cols="2, 2, 1"]
+|===
+| Zweck | Berechtigung | Berechtigungsrichtlinie 
+
+
+| Details zum Mandanten anzeigen | Mandanten prüfen | Anzeigen, planen und analysieren 
+
+
+| Compartments anzeigen | Compartments lesen | Anzeigen, planen und analysieren 
+
+
+| Compute-Instanzen anzeigen | Instanzfamilie lesen | Anzeigen, planen und analysieren 
+
+
+| Anzeige von Metriken für Storage-Ressourcen | Lesemetriken | Anzeigen, planen und analysieren 
+
+
+| Protokollinhalt lesen | Protokollinhalt lesen | Anzeigen, planen und analysieren 
+
+
+| Netzwerkressourcen verwenden | virtual-network-family verwenden | Anzeigen, planen und analysieren 
+
+
+| Datei-Storage-Ressourcen anzeigen | Dateifamilie lesen | Anzeigen, planen und analysieren 
+
+
+| Linkfunktion managen | managen Funktionenfamilie | Anzeigen, planen und analysieren 
+
+
+| Protokollgruppen anzeigen | Log-Gruppen lesen | Anzeigen, planen und analysieren 
+
+
+| Storage-Pools anzeigen | netapp-storage-pool lesen | Anzeigen, planen und analysieren 
+
+
+| Storage VMs anzeigen | netapp-svm lesen | Anzeigen, planen und analysieren 
+
+
+| Arbeitsanfragen anzeigen | netapp-work-request lesen | Anzeigen, planen und analysieren 
+|===
 ====

@@ -1,0 +1,103 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-cifs-share.html 
+keywords: cifs, smb, cifs share, smb share, create share, change share, delete share, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: In NetApp Workload Factory kann eine SMB/CIFS-Freigabe für ein OCI NetApp Storage Service-Volume erstellt, geändert oder gelöscht werden, und es kann gesteuert werden, welche Benutzer und Gruppen darauf zugreifen können. 
+---
+= Verwaltung der SMB/CIFS-Freigabe für ein OCI NetApp Storage Service Volume in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+In NetApp Workload Factory kann für ein Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS)-Volume eine SMB/CIFS-Freigabe erstellt, geändert oder gelöscht werden. Dabei wird gesteuert, welche Benutzer und Gruppen auf die Freigabe zugreifen können und welche Berechtigungsstufe sie haben.
+
+.Bevor Sie beginnen
+Bevor Sie beginnen, sind die folgenden Schritte auszuführen:
+
+* Sie müssen link:add-credentials-oci.html["Anmeldeinformationen mit der Berechtigungsrichtlinie _operations and remediation_ gewähren"^] in Workload Factory.
+* Zum Managen von SMB/CIFS-Freigaben muss eine Verknüpfung zugeordnet werden. link:create-link.html["Erfahren Sie, wie Sie einen bestehenden Link verknüpfen oder einen neuen Link erstellen und verknüpfen"^]. Nach der Zuordnung der Verknüpfung können Sie zu dieser Aufgabe zurückkehren.
+* Zu bestimmen sind die Benutzer oder Gruppen, denen Zugriff gewährt werden soll, sowie die Level an Berechtigungen, die ihnen erteilt werden sollen.
+
+
+
+
+[[create-an-smbcifs-share-for-a-volume]]
+== Erstellen einer SMB/CIFS-Freigabe für ein Volume
+
+Erstellung einer SMB/CIFS-Freigabe für ein Volume.
+
+
+NOTE: Ein CIFS-Server ist zum Erstellen von SMB/CIFS-Freigaben erforderlich.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer*.
+. Die Auswahl erfolgt im Aktionsmenü des Volumes, für das die SMB/CIFS-Freigabe erstellt werden soll.
+. Die Auswahl erfolgt über *Advanced actions* und anschließend *Manage SMB/CIFS shares*.
+. Auf der Seite *Manage SMB/CIFS shares* erfolgt die Auswahl von *Create SMB/CIFS share*.
+. Im Dialogfeld „SMB/CIFS-Freigabe erstellen“ sind folgende Angaben erforderlich:
++
+.. *Name*: Feld für den Namen der SMB/CIFS-Freigabe.
+.. *Pfad*: Definition des Pfads mithilfe des Standard-Volume-Namens oder Angabe einer Freigabe für ein internes Verzeichnis.
++
+Gültige Pfadeingaben für den Volume-Namen, zum Beispiel "avocado", lauten wie folgt:
+
++
+*** /avocado
+*** /avocado/folder
+*** /avocado/folder/subfolder
+*** /avocado/file-name
++
+Gültige Pfadeingaben für den Freigabenamen, zum Beispiel „Server“, lauten wie folgt:
+
+*** \\Server
+*** \\Server\Projects
+*** \\Server\Projekte\Gemeinsame Ressourcen
+
+
+.. *Berechtigungen*: Zur Auswahl stehen „Vollzugriff“, „Lesen/Schreiben“, „Lesen“ oder „Kein Zugriff“; anschließend sind die Benutzer oder Gruppen durch ein Semikolon ( ; ) getrennt einzugeben. Bei Benutzern und Gruppen wird die Groß-/Kleinschreibung beachtet. Die Domäne des Benutzers ist im Format „domain\username“ anzugeben.
+
+
+. *Erstellen* auswählen.
+
+
+
+
+[[change-an-smbcifs-share-for-a-volume]]
+== SMB/CIFS-Freigabe für ein Volume ändern
+
+Sie können die SMB/CIFS-Freigabeeinstellungen für ein Volume ändern.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer*.
+. Im Aktionsmenü des Volumes, für das die SMB/CIFS-Freigabe geändert werden soll, wird die entsprechende Option ausgewählt.
+. Die Auswahl erfolgt über *Advanced actions* und anschließend *Manage SMB/CIFS shares*.
+. Auf der Seite „SMB/CIFS-Freigaben verwalten“ die Option *Anzeigen und bearbeiten* auswählen.
+. Änderung der SMB/CIFS-Zugriffsberechtigungen oder der Benutzer bzw. Gruppen, denen Berechtigungen erteilt werden sollen.
++
+Änderungen könnten dazu führen, dass aktuelle Benutzer oder Gruppen den Zugriff auf die SMB/CIFS-Freigabe verlieren.
+
+. Mit *Anwenden* werden die Änderungen gespeichert.
+
+
+
+
+[[delete-an-smbcifs-share-for-a-volume]]
+== Löschen einer SMB/CIFS-Freigabe für ein Volume
+
+Wenn Benutzer eine SMB/CIFS-Freigabe für ein Volume nicht mehr benötigen, kann sie gelöscht werden.
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Die Auswahl erfolgt im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Volumes explorer* > *OCI NetApp Storage Service*.
+. Die Auswahl erfolgt im Aktionsmenü des Volumes, für das die SMB/CIFS-Freigabe gelöscht werden soll.
+. Die Auswahl erfolgt über *Advanced actions* und anschließend *Manage SMB/CIFS shares*.
+. Auf der Seite „SMB/CIFS-Freigaben managen“ kann im Aktionsmenü der SMB/CIFS-Freigabe die Option *Delete* ausgewählt werden.
++
+Durch das Löschen der SMB/CIFS-Freigabe ist diese nicht mehr verfügbar und für alle Benutzer, die sie einbinden möchten, nicht mehr zugänglich.
+
+. Im Dialogfeld „SMB/CIFS-Freigabe löschen“ bestätigt die Auswahl von *Löschen* die Löschung.
+

@@ -1,0 +1,79 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-storage-pool-capacity.html 
+keywords: adjust capacity, adjust ssd capacity, increase storage pool capacity, decrease storage pool capacity, automatic capacity management, inodes, automatic inode management, oci nss, oracle cloud infrastructure 
+summary: Anpassung der SSD-Storage-Kapazität eines Oracle Cloud Infrastructure NetApp Storage Service Storage-Pools und Aktivierung der automatischen Inode-Verwaltung in NetApp Workload Factory. 
+---
+= Managen der Kapazität und Inodes des OCI NSS Storage-Pools in NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Die SSD-Storage-Kapazität eines Storage-Pools des Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) in NetApp Workload Factory kann an die Anforderungen von Workloads mit unterschiedlichen aktiven Arbeitssätzen angepasst werden. Die Kapazität kann erhöht werden, wenn die Nutzung den Schwellenwert überschreitet, oder zur Kosteneinsparung reduziert werden, wenn die Arbeitssätze nicht benötigt werden. Außerdem kann die automatische Inode-Verwaltung aktiviert werden, um die Anzahl der Inodes pro Volume bis zum zulässigen Grenzwert zu erhöhen.
+
+
+
+[[adjust-storage-pool-capacity-manually]]
+== Kapazität des Storage-Pools manuell anpassen
+
+Mit der elastischen Kapazität von Storage Speicherpools können Sie die Kapazität Ihrer Storage Speicherpools dynamisch an die Anforderungen Ihrer Workloads anpassen.
+
+.Bevor Sie beginnen
+* Sie müssen link:add-credentials-oci.html["Anmeldeinformationen mit der Berechtigungsrichtlinie _operations and remediation_ gewähren"^] in Workload Factory sein, um diese Aufgabe abzuschließen.
+
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Storage* > *OCI NetApp Storage Service* ist auszuwählen.
+. Im Aktionsmenü des Storage Pools, dessen Kapazität angepasst werden soll, ist anschließend *Manage* auszuwählen.
+. Unter „Informationen und Konfigurationen“ erfolgt die Auswahl des Stiftsymbols durch Bewegen des Mauszeigers auf die Zeile *Kapazitätsverteilung*.
+. Im Dialogfeld *SSD-Kapazität anpassen* erfolgt die Eingabe einer Zahl für *Bereitgestellte Kapazität*.
+. Die Einheit für die provisionierte Kapazität auswählen.
+. *Anwenden* auswählen.
+
+
+.Ergebnis
+Die SSD-Kapazität für den Storage-Pool wird auf den neuen Wert angepasst.
+
+
+
+[[enable-inode-management]]
+== Inode-Verwaltung aktivieren
+
+Aktivieren Sie die automatische Inode-Verwaltung, um die Anzahl der Inodes (Dateien) pro Volume bis zum zulässigen Limit zu erhöhen.
+
+Nur ein Konto kann diese Funktionen verwalten.
+
+.Über diese Aufgabe
+Workload Factory scannt den OCI NSS Storage-Pool alle 30 Minuten, um die verfügbaren Volume-Inodes zu überprüfen und festzustellen, ob zusätzliche Inodes hinzugefügt werden müssen. Die Anzahl erhöht sich basierend auf den Schwellenwerten der automatischen Inode-Verwaltung.
+
+.Bevor Sie beginnen
+Vor Beginn ist Folgendes zu beachten:
+
+* Sie müssen link:add-credentials-oci.html["Anmeldeinformationen mit der Berechtigungsrichtlinie _operations and remediation_ gewähren"^] in Workload Factory sein, um diese Aufgabe abzuschließen.
+* Zum automatischen Managen von Volume-Inodes müssen Sie einen Link zuordnen. link:create-link.html["Erfahren Sie, wie Sie einen bestehenden Link verknüpfen oder einen neuen Link erstellen und verknüpfen"^]. Nach dem Zuordnen des Links können Sie zu dieser Aufgabe zurückkehren.
+
+
+.Schritte
+. Melden Sie sich bei der link:https://console.netapp.com["NetApp Console"^] an.
+. Im Menü image:workloads-menu-icon.png["Das Hamburger-Menüsymbol wird für die Navigation zu Workloads, dem Menüpunkt für Workload Factory, verwendet"], *Workloads* > *Storage* > *OCI NetApp Storage Service* ist auszuwählen.
+. Im Aktionsmenü des Storage-Pools, für den die automatische Inode-Verwaltung aktiviert werden soll, erfolgt die Auswahl von *Managen*.
+. Unter „Informationen und Konfigurationen“ können Sie den Mauszeiger auf die Zeile „Automatische Inode-Verwaltung“ bewegen und das Stiftsymbol auswählen.
+. Im Dialogfeld *Automatische Inode-Verwaltung* sind die folgenden Angaben erforderlich:
++
+.. *Schwellenwerterhöhung*: Hier wird die maximale prozentuale Erhöhung der Anzahl der Inodes (Dateien) pro Volume eingegeben.
+.. *Schrittweise Erhöhung*: Prozentsatz für die schrittweise Erhöhung der Anzahl der Inodes (Dateien).
+
+
+. *Anwenden* auswählen.
+
+
+.Ergebnis
+Die automatische Inode-Verwaltung ist für den Storage-Pool aktiviert.
+
+.Verwandte Informationen
+* link:add-credentials-oci.html["OCI-Anmeldeinformationen hinzufügen"]
+* link:create-link.html["Verbindung mit einem OCI NSS System über einen Link herstellen"]
+
